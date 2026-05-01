@@ -1,0 +1,387 @@
+[
+  {
+    "_id": "mojm2gabdxeexo6gx29",
+    "name": "Dr. Sarah Connor",
+    "specialization": "General Physician",
+    "availableSlots": [
+      {
+        "date": "2026-04-30T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-04-30T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-01T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-01T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-02T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-02T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-03T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-03T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-04T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-04T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-05T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-05T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      }
+    ]
+  },
+  {
+    "_id": "mojm2gab6w6jtevrmj9",
+    "name": "Dr. Gregory House",
+    "specialization": "Diagnostic Medicine",
+    "availableSlots": [
+      {
+        "date": "2026-04-30T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-04-30T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-01T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-01T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-02T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-02T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-03T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-03T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-04T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-04T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-05T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-05T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      }
+    ]
+  },
+  {
+    "_id": "mojm2gabs0wdnj05s1",
+    "name": "Dr. Meredith Grey",
+    "specialization": "General Surgery",
+    "availableSlots": [
+      {
+        "date": "2026-04-30T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-04-30T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-01T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-01T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-02T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-02T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-03T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-03T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-04T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-04T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-05T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-05T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      }
+    ]
+  },
+  {
+    "_id": "mojm2gabask5440f04q",
+    "name": "Dr. Shaun Murphy",
+    "specialization": "Pediatric Surgery",
+    "availableSlots": [
+      {
+        "date": "2026-04-30T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-04-30T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-01T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-01T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-02T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-02T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-03T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-03T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-04T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-04T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-05T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-05T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.491Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.491Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      }
+    ]
+  },
+  {
+    "_id": "mojm2gacu72h2ld6ss",
+    "name": "Dr. John Watson",
+    "specialization": "Psychiatrist",
+    "availableSlots": [
+      {
+        "date": "2026-04-30T05:25:09.492Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-04-30T05:25:09.492Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-01T05:25:09.492Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-01T05:25:09.492Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-02T05:25:09.492Z",
+        "time": "09:00 AM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-02T05:25:09.492Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-03T05:25:09.492Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-03T05:25:09.492Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-04T05:25:09.492Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-04T05:25:09.492Z",
+        "time": "02:00 PM",
+        "isBooked": true
+      },
+      {
+        "date": "2026-05-05T05:25:09.492Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-05T05:25:09.492Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.492Z",
+        "time": "09:00 AM",
+        "isBooked": false
+      },
+      {
+        "date": "2026-05-06T05:25:09.492Z",
+        "time": "02:00 PM",
+        "isBooked": false
+      }
+    ]
+  }
+]

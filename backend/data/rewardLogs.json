@@ -1,0 +1,130 @@
+[
+  {
+    "_id": "mojm2gac0vxujvb1zbam",
+    "userId": "mojm2ga8y3sdk839tk",
+    "action": "booked",
+    "pointsChange": 0,
+    "description": "Action: booked",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gacfebwvgjivj4",
+    "userId": "mojm2ga83lfyao93hsw",
+    "action": "attended",
+    "pointsChange": 20,
+    "description": "Action: attended",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gachplplinmjym",
+    "userId": "mojm2ga8e3ji0027t2g",
+    "action": "cancelled",
+    "pointsChange": -10,
+    "description": "Action: cancelled",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gaczxojwmcuiw",
+    "userId": "mojm2ga8y3sdk839tk",
+    "action": "missed",
+    "pointsChange": -10,
+    "description": "Action: missed",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gacvbtpdmw91sd",
+    "userId": "mojm2ga83lfyao93hsw",
+    "action": "booked",
+    "pointsChange": 0,
+    "description": "Action: booked",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gacza5wjkv3keg",
+    "userId": "mojm2ga8e3ji0027t2g",
+    "action": "attended",
+    "pointsChange": 20,
+    "description": "Action: attended",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gac6v2grcl2vny",
+    "userId": "mojm2ga8y3sdk839tk",
+    "action": "cancelled",
+    "pointsChange": -10,
+    "description": "Action: cancelled",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gac4gmo5tajjw5",
+    "userId": "mojm2ga83lfyao93hsw",
+    "action": "missed",
+    "pointsChange": -10,
+    "description": "Action: missed",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gacxew1mmbsgmf",
+    "userId": "mojm2ga8e3ji0027t2g",
+    "action": "booked",
+    "pointsChange": 0,
+    "description": "Action: booked",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gad58f03r0wv7j",
+    "userId": "mojm2ga8y3sdk839tk",
+    "action": "attended",
+    "pointsChange": 20,
+    "description": "Action: attended",
+    "createdAt": "2026-04-29T05:25:09.493Z"
+  },
+  {
+    "_id": "mojmbxu2wyb3adlwmi",
+    "userId": "mojm2ga8y3sdk839tk",
+    "action": "cancelled",
+    "pointsChange": -10,
+    "description": "Points deducted for cancelled appointment",
+    "createdAt": "2026-04-29T05:32:32.138Z"
+  },
+  {
+    "_id": "mojmebzewxq0ueegyk",
+    "userId": "mojm2ga8y3sdk839tk",
+    "action": "booked",
+    "pointsChange": 5,
+    "description": "Points for booking an appointment",
+    "createdAt": "2026-04-29T05:34:23.786Z"
+  },
+  {
+    "_id": "mojmv5krus379k5rft",
+    "userId": "mojmuy6wdt96z778nqj",
+    "action": "booked",
+    "pointsChange": 5,
+    "description": "Points for booking an appointment",
+    "createdAt": "2026-04-29T05:47:28.635Z"
+  },
+  {
+    "_id": "mojmvhfw734vl0kpi6w",
+    "userId": "mojmuy6wdt96z778nqj",
+    "action": "cancelled",
+    "pointsChange": -10,
+    "description": "Points deducted for cancelled appointment",
+    "createdAt": "2026-04-29T05:47:44.012Z"
+  },
+  {
+    "_id": "mojogwgeuuhfsm8si5q",
+    "userId": "mojmuy6wdt96z778nqj",
+    "action": "booked",
+    "pointsChange": 5,
+    "description": "Points for booking an appointment",
+    "createdAt": "2026-04-29T06:32:22.862Z"
+  },
+  {
+    "_id": "mojoh8nlvdgouv0gw4p",
+    "userId": "mojmuy6wdt96z778nqj",
+    "action": "cancelled",
+    "pointsChange": -10,
+    "description": "Points deducted for cancelled appointment",
+    "createdAt": "2026-04-29T06:32:38.673Z"
+  }
+]

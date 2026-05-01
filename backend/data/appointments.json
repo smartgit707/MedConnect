@@ -1,0 +1,145 @@
+[
+  {
+    "_id": "mojm2gaci5f0xugz73",
+    "userId": "mojm2ga8y3sdk839tk",
+    "doctorId": "mojm2gabdxeexo6gx29",
+    "scheduledAt": "2026-04-30T04:25:09.491Z",
+    "status": "cancelled",
+    "noShowRiskScore": "low",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 1",
+    "createdAt": "2026-04-29T05:25:09.492Z",
+    "updatedAt": "2026-04-29T05:32:32.127Z"
+  },
+  {
+    "_id": "mojm2gacm5z8ndr3i8",
+    "userId": "mojm2ga83lfyao93hsw",
+    "doctorId": "mojm2gab6w6jtevrmj9",
+    "scheduledAt": "2026-04-30T09:25:09.491Z",
+    "status": "completed",
+    "noShowRiskScore": "medium",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 2",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gacwt8auwba7v",
+    "userId": "mojm2ga8e3ji0027t2g",
+    "doctorId": "mojm2gabs0wdnj05s1",
+    "scheduledAt": "2026-05-01T04:25:09.491Z",
+    "status": "cancelled",
+    "noShowRiskScore": "high",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 3",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gacz8ybr1rjoug",
+    "userId": "mojm2ga8y3sdk839tk",
+    "doctorId": "mojm2gabask5440f04q",
+    "scheduledAt": "2026-05-01T09:25:09.491Z",
+    "status": "missed",
+    "noShowRiskScore": "low",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 4",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gac5j7g0h2sdgt",
+    "userId": "mojm2ga83lfyao93hsw",
+    "doctorId": "mojm2gacu72h2ld6ss",
+    "scheduledAt": "2026-05-02T04:25:09.492Z",
+    "status": "booked",
+    "noShowRiskScore": "medium",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 5",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gacoohw7igi1id",
+    "userId": "mojm2ga8e3ji0027t2g",
+    "doctorId": "mojm2gabdxeexo6gx29",
+    "scheduledAt": "2026-05-02T09:25:09.491Z",
+    "status": "completed",
+    "noShowRiskScore": "high",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 6",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gacuo1n4kgpau",
+    "userId": "mojm2ga8y3sdk839tk",
+    "doctorId": "mojm2gab6w6jtevrmj9",
+    "scheduledAt": "2026-05-03T04:25:09.491Z",
+    "status": "cancelled",
+    "noShowRiskScore": "low",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 7",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gaczkvxizngpk",
+    "userId": "mojm2ga83lfyao93hsw",
+    "doctorId": "mojm2gabs0wdnj05s1",
+    "scheduledAt": "2026-05-03T09:25:09.491Z",
+    "status": "missed",
+    "noShowRiskScore": "medium",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 8",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gacccotcucbw1",
+    "userId": "mojm2ga8e3ji0027t2g",
+    "doctorId": "mojm2gabask5440f04q",
+    "scheduledAt": "2026-05-04T04:25:09.491Z",
+    "status": "booked",
+    "noShowRiskScore": "high",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 9",
+    "createdAt": "2026-04-29T05:25:09.492Z"
+  },
+  {
+    "_id": "mojm2gadqf4da6003h",
+    "userId": "mojm2ga8y3sdk839tk",
+    "doctorId": "mojm2gacu72h2ld6ss",
+    "scheduledAt": "2026-05-04T09:25:09.492Z",
+    "status": "completed",
+    "noShowRiskScore": "low",
+    "reminderEnabled": true,
+    "notes": "Sample appointment 10",
+    "createdAt": "2026-04-29T05:25:09.493Z"
+  },
+  {
+    "_id": "mojmebz6vwzcl6hg4ar",
+    "userId": "mojm2ga8y3sdk839tk",
+    "doctorId": "mojm2gab6w6jtevrmj9",
+    "scheduledAt": "2026-05-05T03:30:00.000Z",
+    "status": "booked",
+    "noShowRiskScore": "high",
+    "notes": "Booked via UI",
+    "createdAt": "2026-04-29T05:34:23.780Z"
+  },
+  {
+    "_id": "mojmv5knqw7tvt3hckq",
+    "userId": "mojmuy6wdt96z778nqj",
+    "doctorId": "mojm2gabdxeexo6gx29",
+    "scheduledAt": "2026-05-01T08:30:00.000Z",
+    "status": "cancelled",
+    "noShowRiskScore": "low",
+    "notes": "Booked via UI",
+    "createdAt": "2026-04-29T05:47:28.631Z",
+    "updatedAt": "2026-04-29T05:47:43.995Z"
+  },
+  {
+    "_id": "mojogwg74ygg9ny7r79",
+    "userId": "mojmuy6wdt96z778nqj",
+    "doctorId": "mojm2gabdxeexo6gx29",
+    "scheduledAt": "2026-04-30T03:30:00.000Z",
+    "status": "cancelled",
+    "noShowRiskScore": "high",
+    "notes": "Booked via UI",
+    "createdAt": "2026-04-29T06:32:22.857Z",
+    "updatedAt": "2026-04-29T06:32:38.663Z"
+  }
+]
