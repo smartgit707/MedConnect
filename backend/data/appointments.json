@@ -141,5 +141,16 @@
     "notes": "Booked via UI",
     "createdAt": "2026-04-29T06:32:22.857Z",
     "updatedAt": "2026-04-29T06:32:38.663Z"
+  },
+  {
+    "_id": "mon4am54c57stej4jh",
+    "userId": "mojmuy6wdt96z778nqj",
+    "doctorId": "mojm2gab6w6jtevrmj9",
+    "scheduledAt": "2026-05-05T08:30:00.000Z",
+    "status": "cancelled",
+    "noShowRiskScore": "high",
+    "notes": "Booked via UI",
+    "createdAt": "2026-05-01T16:18:41.944Z",
+    "updatedAt": "2026-05-01T16:19:05.288Z"
   }
 ]

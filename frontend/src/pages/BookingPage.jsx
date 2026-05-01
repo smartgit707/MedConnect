@@ -42,17 +42,43 @@ const BookingPage = () => {
         scheduledAt.setHours(9, 0, 0, 0);
       }
 
-      await axios.post('/appointments/book', { 
+      const res = await axios.post('/appointments/book', { 
         doctorId: selectedDoctor._id, 
         scheduledAt: scheduledAt.toISOString(),
         notes: "Booked via UI"
       });
-      setShowSuccessModal(true);
-      setTimeout(() => {
+      
+      if (res.data.waitlist) {
+        alert('Doctor is fully booked. You have been added to the waitlist!');
         navigate('/dashboard');
-      }, 2000);
+      } else {
+        setShowSuccessModal(true);
+        setTimeout(() => {
+          navigate('/dashboard');
+        }, 2000);
+      }
     } catch (err) {
       alert(err.response?.data?.message || 'Conflict detected. Slot might be taken.');
+    } finally {
+      setIsConfirming(false);
+    }
+  };
+
+  const handleWaitlist = async () => {
+    setIsConfirming(true);
+    try {
+      const res = await axios.post('/appointments/book', { 
+        doctorId: selectedDoctor._id, 
+        scheduledAt: new Date().toISOString(), // Fallback time for waitlist
+        notes: "Waitlist request"
+      });
+      
+      if (res.data.waitlist) {
+        alert('You have successfully joined the waitlist!');
+      }
+      navigate('/dashboard');
+    } catch (err) {
+      alert(err.response?.data?.message || 'Error joining waitlist.');
     } finally {
       setIsConfirming(false);
     }
@@ -114,7 +140,11 @@ const BookingPage = () => {
             </div>
             <h3 className="text-xl font-bold text-white">{doc.name}</h3>
             <p className="text-primary font-medium text-sm mb-4">{doc.specialization}</p>
-            <p className="text-dark-muted text-xs">{doc.availableSlots?.filter(s => !s.isBooked).length || 0} slots available</p>
+            <p className="text-dark-muted text-xs">
+              {(doc.availableSlots?.filter(s => !s.isBooked).length || 0) > 0 
+                ? `${doc.availableSlots.filter(s => !s.isBooked).length} slots available`
+                : 'Waitlist Open'}
+            </p>
           </motion.div>
         ))}
       </div>
@@ -127,35 +157,52 @@ const BookingPage = () => {
             exit={{ opacity: 0, height: 0 }}
             className="mt-10 overflow-hidden"
           >
-            <h2 className="text-2xl font-bold mb-6">Available Slots for {selectedDoctor.name}</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {selectedDoctor.availableSlots?.filter(s => !s.isBooked).map((slot, i) => (
-                <motion.button
-                  key={i}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => setBookingSlot(slot)}
-                  className={`p-4 rounded-xl border font-medium text-sm flex flex-col items-center justify-center transition-all ${bookingSlot === slot ? 'bg-primary border-primary text-white shadow-[0_0_15px_rgba(14,165,233,0.4)]' : 'glass-dark border-dark-border hover:bg-white/5'}`}
-                >
-                  <span className={bookingSlot === slot ? 'text-white' : 'text-dark-muted'}>
-                    {new Date(slot.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                  </span>
-                  <span className={`text-lg font-bold ${bookingSlot === slot ? 'text-white' : 'text-primary'}`}>{slot.time}</span>
-                </motion.button>
-              ))}
-            </div>
+            {selectedDoctor.availableSlots?.filter(s => !s.isBooked).length === 0 ? (
+               <div className="text-center p-8 glass-dark rounded-2xl border border-orange-500/30">
+                 <h3 className="text-2xl font-bold text-orange-400 mb-2">Doctor Fully Booked</h3>
+                 <p className="text-dark-muted mb-6">There are no available slots for {selectedDoctor.name}. Would you like to join the waitlist? You will be automatically booked if a slot opens up.</p>
+                 <motion.button 
+                   disabled={isConfirming}
+                   whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                   onClick={handleWaitlist} 
+                   className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold shadow-[0_0_15px_rgba(249,115,22,0.4)]"
+                 >
+                   {isConfirming ? 'Processing...' : 'Join Waitlist'}
+                 </motion.button>
+               </div>
+            ) : (
+              <>
+                <h2 className="text-2xl font-bold mb-6">Available Slots for {selectedDoctor.name}</h2>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                  {selectedDoctor.availableSlots?.filter(s => !s.isBooked).map((slot, i) => (
+                    <motion.button
+                      key={i}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setBookingSlot(slot)}
+                      className={`p-4 rounded-xl border font-medium text-sm flex flex-col items-center justify-center transition-all ${bookingSlot === slot ? 'bg-primary border-primary text-white shadow-[0_0_15px_rgba(14,165,233,0.4)]' : 'glass-dark border-dark-border hover:bg-white/5'}`}
+                    >
+                      <span className={bookingSlot === slot ? 'text-white' : 'text-dark-muted'}>
+                        {new Date(slot.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                      </span>
+                      <span className={`text-lg font-bold ${bookingSlot === slot ? 'text-white' : 'text-primary'}`}>{slot.time}</span>
+                    </motion.button>
+                  ))}
+                </div>
 
-            {bookingSlot && (
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8 flex justify-end">
-                <motion.button 
-                  whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-                  disabled={isConfirming}
-                  onClick={handleBook}
-                  className="px-8 py-4 bg-secondary hover:bg-secondary-dark text-white rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center gap-2"
-                >
-                  {isConfirming ? 'Confirming...' : `Confirm Booking for ${bookingSlot.time}`}
-                </motion.button>
-              </motion.div>
+                {bookingSlot && (
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8 flex justify-end">
+                    <motion.button 
+                      whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+                      disabled={isConfirming}
+                      onClick={handleBook}
+                      className="px-8 py-4 bg-secondary hover:bg-secondary-dark text-white rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center gap-2"
+                    >
+                      {isConfirming ? 'Confirming...' : `Confirm Booking for ${bookingSlot.time}`}
+                    </motion.button>
+                  </motion.div>
+                )}
+              </>
             )}
           </motion.div>
         )}

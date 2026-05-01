@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Skeleton from '../components/Skeleton';
+import SearchBar from '../components/SearchBar';
+import { useSocket } from '../context/SocketContext';
+import { Download } from 'lucide-react';
+import axios from 'axios';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -64,6 +68,30 @@ const AdminPanel = () => {
     fetchAdminData();
   }, []);
 
+  const { socket, lastMessage } = useSocket();
+
+  useEffect(() => {
+    if (lastMessage) {
+      fetchAdminData();
+    }
+  }, [lastMessage]);
+
+  const handlePDFDownload = async (id) => {
+    try {
+      const response = await axios.get(`/appointments/${id}/pdf`, { responseType: 'blob' });
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `admin-prescription-${id}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+    } catch (error) {
+      console.error('Error downloading PDF', error);
+      alert('Could not download PDF. Please try again.');
+    }
+  };
+
   const exportCSV = () => {
     const headers = ['Student', 'Doctor', 'Date', 'Status', 'Risk Score'];
     const rows = appointments.map(a => [a.student, a.doctor, a.date, a.status, a.riskScore]);
@@ -84,9 +112,19 @@ const AdminPanel = () => {
 
   return (
     <div className="p-6 pt-24 max-w-7xl mx-auto text-dark-text min-h-screen relative z-10 pb-10">
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
         <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-        <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} onClick={exportCSV} className="px-4 py-2 bg-dark-surface border border-dark-border text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-white/5 transition-colors">
+        
+        <div className="flex-1 w-full md:max-w-md px-4">
+          <SearchBar 
+            data={appointments} 
+            searchKeys={['student', 'doctor', 'status']} 
+            placeholder="Search students or doctors..." 
+            onSelect={(item) => console.log('Selected from admin search:', item)}
+          />
+        </div>
+
+        <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} onClick={exportCSV} className="px-4 py-2 bg-dark-surface border border-dark-border text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-white/5 transition-colors whitespace-nowrap">
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
           Export CSV
         </motion.button>
@@ -116,6 +154,7 @@ const AdminPanel = () => {
                 <th className="p-4 font-medium">Date</th>
                 <th className="p-4 font-medium">Status</th>
                 <th className="p-4 font-medium">Risk Score</th>
+                <th className="p-4 font-medium">Action</th>
               </tr>
             </thead>
             <tbody className="text-sm">
@@ -133,6 +172,14 @@ const AdminPanel = () => {
                     <span className={`px-2 py-1 rounded text-xs font-bold uppercase ${a.riskScore === 'low' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}`}>
                       {a.riskScore}
                     </span>
+                  </td>
+                  <td className="p-4">
+                    <button 
+                      onClick={() => handlePDFDownload(a.id)}
+                      className="text-primary hover:text-white flex items-center gap-1 text-xs"
+                    >
+                      <Download size={14} /> PDF
+                    </button>
                   </td>
                 </tr>
               ))}

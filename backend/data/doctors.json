@@ -84,7 +84,7 @@
       {
         "date": "2026-04-30T05:25:09.491Z",
         "time": "09:00 AM",
-        "isBooked": true
+        "isBooked": false
       },
       {
         "date": "2026-04-30T05:25:09.491Z",
@@ -119,7 +119,7 @@
       {
         "date": "2026-05-03T05:25:09.491Z",
         "time": "02:00 PM",
-        "isBooked": false
+        "isBooked": true
       },
       {
         "date": "2026-05-04T05:25:09.491Z",

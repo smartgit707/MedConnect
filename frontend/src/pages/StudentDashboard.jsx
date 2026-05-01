@@ -2,9 +2,12 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import { useSocket } from '../context/SocketContext';
 import Skeleton from '../components/Skeleton';
 import ReminderSystem from '../components/ReminderSystem';
+import SearchBar from '../components/SearchBar';
 import { Link } from 'react-router-dom';
+import { Download } from 'lucide-react';
 
 const StudentDashboard = () => {
   const { user } = useAuth();
@@ -83,6 +86,31 @@ const StudentDashboard = () => {
     }
   };
 
+  const { socket, lastMessage } = useSocket();
+
+  useEffect(() => {
+    if (lastMessage) {
+      // Re-fetch appointments when an event occurs
+      fetchAppointments();
+    }
+  }, [lastMessage]);
+
+  const handlePDFDownload = async (id) => {
+    try {
+      const response = await axios.get(`/appointments/${id}/pdf`, { responseType: 'blob' });
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `prescription-${id}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+    } catch (error) {
+      console.error('Error downloading PDF', error);
+      alert('Could not download PDF. Please try again.');
+    }
+  };
+
   if (loading) {
     return (
       <div className="p-6 pt-24 max-w-6xl mx-auto text-dark-text min-h-screen">
@@ -113,10 +141,20 @@ const StudentDashboard = () => {
     <div className="p-6 pt-24 max-w-6xl mx-auto text-dark-text min-h-screen relative z-10">
       <ReminderSystem appointments={appointments} />
       
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
         <h1 className="text-3xl md:text-4xl font-bold">Welcome, {user?.name || 'Student'}</h1>
+        
+        <div className="flex-1 w-full md:max-w-md px-4">
+          <SearchBar 
+            data={appointments} 
+            searchKeys={['doctorId', 'status']} 
+            placeholder="Search appointments..." 
+            onSelect={(item) => console.log('Selected:', item)}
+          />
+        </div>
+
         <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-          <Link to="/book" className="px-6 py-3 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold shadow-[0_0_15px_rgba(14,165,233,0.3)]">
+          <Link to="/book" className="px-6 py-3 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold shadow-[0_0_15px_rgba(14,165,233,0.3)] whitespace-nowrap">
             Book Appointment
           </Link>
         </motion.div>
@@ -166,22 +204,34 @@ const StudentDashboard = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 w-full md:w-auto">
-                      <div className="flex flex-col items-center mr-4">
-                        <label className="text-xs text-dark-muted mb-1">Reminder</label>
-                        <button 
-                          onClick={() => toggleReminder(appt._id, appt.reminderEnabled)}
-                          className={`w-12 h-6 rounded-full relative transition-colors ${appt.reminderEnabled ? 'bg-primary' : 'bg-dark-surface'}`}
+                      <div className="flex items-center gap-3 w-full md:w-auto">
+                        {appt.status === 'booked' && (
+                          <>
+                            <div className="flex flex-col items-center mr-4">
+                              <label className="text-xs text-dark-muted mb-1">Reminder</label>
+                              <button 
+                                onClick={() => toggleReminder(appt._id, appt.reminderEnabled)}
+                                className={`w-12 h-6 rounded-full relative transition-colors ${appt.reminderEnabled ? 'bg-primary' : 'bg-dark-surface'}`}
+                              >
+                                <motion.div 
+                                  className="w-4 h-4 bg-white rounded-full absolute top-1"
+                                  animate={{ left: appt.reminderEnabled ? '1.75rem' : '0.25rem' }}
+                                />
+                              </button>
+                            </div>
+                            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => handleCancel(appt._id)} className="px-4 py-2 bg-dark-surface border border-dark-border text-red-400 hover:bg-red-500/10 rounded-lg text-sm font-bold text-center">Cancel</motion.button>
+                            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-4 py-2 bg-dark-surface border border-dark-border hover:bg-white/5 rounded-lg text-sm font-bold text-center">Reschedule</motion.button>
+                          </>
+                        )}
+                        <motion.button 
+                          whileHover={{ scale: 1.05 }} 
+                          whileTap={{ scale: 0.95 }} 
+                          onClick={() => handlePDFDownload(appt._id)}
+                          className="px-4 py-2 bg-dark-surface border border-dark-border hover:bg-white/5 rounded-lg text-sm font-bold flex items-center gap-2 text-primary"
                         >
-                          <motion.div 
-                            className="w-4 h-4 bg-white rounded-full absolute top-1"
-                            animate={{ left: appt.reminderEnabled ? '1.75rem' : '0.25rem' }}
-                          />
-                        </button>
+                          <Download size={16} /> PDF
+                        </motion.button>
                       </div>
-                      <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => handleCancel(appt._id)} className="px-4 py-2 bg-dark-surface border border-dark-border text-red-400 hover:bg-red-500/10 rounded-lg text-sm font-bold text-center">Cancel</motion.button>
-                      <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-4 py-2 bg-dark-surface border border-dark-border hover:bg-white/5 rounded-lg text-sm font-bold text-center">Reschedule</motion.button>
-                    </div>
                   </div>
                 </motion.div>
               ))

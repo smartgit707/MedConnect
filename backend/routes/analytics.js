@@ -104,4 +104,21 @@ router.get('/admin', verifyToken, requireAdmin, (req, res, next) => {
   }
 });
 
+import fs from 'fs';
+import path from 'path';
+
+// @route   GET /api/analytics/admin/backups
+router.get('/admin/backups', verifyToken, requireAdmin, (req, res, next) => {
+  try {
+    const backupDir = path.resolve('./backups');
+    if (!fs.existsSync(backupDir)) {
+      return res.status(200).json([]);
+    }
+    const backups = fs.readdirSync(backupDir).filter(f => f.startsWith('backup-'));
+    res.status(200).json(backups);
+  } catch (error) {
+    next(error);
+  }
+});
+
 export default router;
